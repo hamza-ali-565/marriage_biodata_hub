@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { TEMPLATE_DEFINITIONS } from "../../../components/templatesConfig";
 import { TemplateDetailClient } from "../../../components/TemplateDetailClient";
 
-const KEEP_INDEXED_SLUGS = new Set([
+const ABOUT_DESIGN_SLUGS = new Set([
   "pavitra-patrika",
   "lagna-patrika",
   "noor-nikah",
@@ -61,12 +61,11 @@ export async function generateMetadata({ params }) {
   // Always use the canonical slug URL
   const canonicalId = template ? template.slug : templateId;
   const url = `https://www.marriagebiodatahub.com/templates/${canonicalId}`;
-  const shouldNoindex = !KEEP_INDEXED_SLUGS.has(canonicalId);
 
   return {
     title: `${safeName} | Marriage Biodata Hub`,
     description: safeDescription,
-    ...(shouldNoindex ? { robots: { index: false, follow: true } } : {}),
+    robots: { index: false, follow: true },
     alternates: {
       canonical: url,
     },
@@ -98,7 +97,7 @@ export default async function TemplateDetailPage({ params }) {
   if (!template) {
     notFound();
   }
-  const aboutDesign = KEEP_INDEXED_SLUGS.has(template.slug)
+  const aboutDesign = ABOUT_DESIGN_SLUGS.has(template.slug)
     ? ABOUT_DESIGN_BY_SLUG[template.slug] || null
     : null;
 
