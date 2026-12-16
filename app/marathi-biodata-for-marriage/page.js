@@ -284,7 +284,7 @@ export default function MarathiBiodataForMarriage() {
             Creating a Marathi lagna biodata (लग्न बायोडाटा मराठी) takes just a few minutes when you already have your
             personal, family, and horoscope details ready—including Kul, Kulswamini, Gotra, Rashi, and Nakshatra. Keep
             all information concise on one A4 page so families can read it easily on WhatsApp, and choose our{" "}
-            <Link href="/templates/lagna-patrika" className="text-brand-400 underline hover:text-brand-300 transition-colors">
+            <Link href="/templates" className="text-brand-400 underline hover:text-brand-300 transition-colors">
               Lagna Patrika template
             </Link>{" "}
             for a traditional Marathi layout ready to download as a clean PDF.
