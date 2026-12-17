@@ -6,20 +6,20 @@ import { AnimatedTemplateSections } from "./AnimatedTemplateSections";
 export const metadata = {
   title: "Marriage Biodata Templates — Free Download | MBH",
   description:
-    "28 free templates for Hindu, Muslim, Sikh, Marathi, Tamil & all Indian communities. Download PDF instantly. No login. No watermark.",
+    "50 free templates for Hindu, Muslim, Sikh, Marathi, Tamil & all Indian communities. Download PDF instantly. No login. No watermark.",
   alternates: {
     canonical: "https://www.marriagebiodatahub.com/templates",
   },
   openGraph: {
     title: "Marriage Biodata Templates — Free Download | MBH",
-    description: "28 free templates for Hindu, Muslim, Sikh, Marathi, Tamil & all Indian communities. Download PDF instantly. No login. No watermark.",
+    description: "50 free templates for Hindu, Muslim, Sikh, Marathi, Tamil & all Indian communities. Download PDF instantly. No login. No watermark.",
     url: "/templates",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Marriage Biodata Templates — Free Download | MBH",
-    description: "28 free templates for Hindu, Muslim, Sikh, Marathi, Tamil & all Indian communities. Download PDF instantly. No login. No watermark.",
+    description: "50 free templates for Hindu, Muslim, Sikh, Marathi, Tamil & all Indian communities. Download PDF instantly. No login. No watermark.",
   },
 };
 
@@ -29,17 +29,17 @@ const itemListSchema = {
   "name": "Marriage Biodata Templates",
   "description": "Free marriage biodata templates for Hindu, Muslim, Sikh, Marathi, Gujarati, Tamil and all Indian communities",
   "url": "https://www.marriagebiodatahub.com/templates",
-  "numberOfItems": 28,
+  "numberOfItems": 50,
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Kumkum", "description": "Deep red and cream design with traditional Indian ornamental swirls. Suited for Hindu and North Indian families.", "url": "https://www.marriagebiodatahub.com/templates/crimson-swirl-contrast" },
-    { "@type": "ListItem", "position": 2, "name": "Tulsi", "description": "Decorative green border with clean right-side photo layout. Popular with Maharashtra and South Indian families.", "url": "https://www.marriagebiodatahub.com/templates/green-border-art" },
-    { "@type": "ListItem", "position": 3, "name": "Kanakamala", "description": "Warm beige background with gold ornamental border. Designed for traditional Hindu and Marathi families.", "url": "https://www.marriagebiodatahub.com/templates/beautiful-golden-border" },
-    { "@type": "ListItem", "position": 4, "name": "Peepal", "description": "Subtle green leaf corner artwork with oval photo frame. Natural and modern without being Western.", "url": "https://www.marriagebiodatahub.com/templates/leafs-effect" },
-    { "@type": "ListItem", "position": 5, "name": "Neel", "description": "Sea-green header panel with clean oval photo. Modern format for IT professionals and urban families.", "url": "https://www.marriagebiodatahub.com/templates/sea-green-contrast" },
-    { "@type": "ListItem", "position": 6, "name": "Shvetambar", "description": "Bold dark green header with circular photo cutout. High-contrast design that shares cleanly on WhatsApp.", "url": "https://www.marriagebiodatahub.com/templates/green-off-white-contrast" },
-    { "@type": "ListItem", "position": 7, "name": "Rajasvi", "description": "Navy blue and gold formal design. Suited for families from UP, Bihar, Delhi and Rajasthan.", "url": "https://www.marriagebiodatahub.com/templates/sober-blue-gold" },
-    { "@type": "ListItem", "position": 8, "name": "Hilal", "description": "Designed for Muslim families with Bismillah calligraphy, Islamic geometric arches, and Sect and Biradari fields.", "url": "https://www.marriagebiodatahub.com/templates/beautiful-traditional" },
-    { "@type": "ListItem", "position": 9, "name": "Nutan", "description": "Minimal clean design with photo-right layout. Most popular with IT professionals and MBAs in metro cities.", "url": "https://www.marriagebiodatahub.com/templates/modern" }
+    { "@type": "ListItem", "position": 1, "name": "Kumkum", "description": "Deep red and cream design with traditional Indian ornamental swirls. Suited for Hindu and North Indian families." },
+    { "@type": "ListItem", "position": 2, "name": "Tulsi", "description": "Decorative green border with clean right-side photo layout. Popular with Maharashtra and South Indian families." },
+    { "@type": "ListItem", "position": 3, "name": "Kanakamala", "description": "Warm beige background with gold ornamental border. Designed for traditional Hindu and Marathi families." },
+    { "@type": "ListItem", "position": 4, "name": "Peepal", "description": "Subtle green leaf corner artwork with oval photo frame. Natural and modern without being Western." },
+    { "@type": "ListItem", "position": 5, "name": "Neel", "description": "Sea-green header panel with clean oval photo. Modern format for IT professionals and urban families." },
+    { "@type": "ListItem", "position": 6, "name": "Shvetambar", "description": "Bold dark green header with circular photo cutout. High-contrast design that shares cleanly on WhatsApp." },
+    { "@type": "ListItem", "position": 7, "name": "Rajasvi", "description": "Navy blue and gold formal design. Suited for families from UP, Bihar, Delhi and Rajasthan." },
+    { "@type": "ListItem", "position": 8, "name": "Hilal", "description": "Designed for Muslim families with Bismillah calligraphy, Islamic geometric arches, and Sect and Biradari fields." },
+    { "@type": "ListItem", "position": 9, "name": "Nutan", "description": "Minimal clean design with photo-right layout. Most popular with IT professionals and MBAs in metro cities." }
   ]
 };
 
