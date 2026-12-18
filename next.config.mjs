@@ -106,6 +106,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/templates/:id((?!preview$).*)',
+        destination: '/templates/preview?template=:id',
+        permanent: true,
+      },
+      {
         source: '/home',
         destination: '/',
         permanent: true,

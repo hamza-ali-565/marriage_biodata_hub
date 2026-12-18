@@ -7,14 +7,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { MandalaSVG } from "./MandalaSVG";
 
 const templates = [
-    { id: 1, src: "/images/new-templates/beautiful-golden-border-marriage-biodata.webp", alt: "Beautiful Golden Border biodata template", href: "/", isNew: true },
-    { id: 2, src: "/images/new-templates/beautiful-green-and-off-white-marriage-biodata-contrast.webp", alt: "Green Off-White Contrast biodata template", href: "/", isNew: true },
-    { id: 3, src: "/images/new-templates/beautiful-green-border-art-marriage-biodata.webp", alt: "Green Border Art biodata template", href: "/", isNew: true },
-    { id: 4, src: "/images/new-templates/beautiful-leafs-effect-marriage-biodata.webp", alt: "Leafs Effect biodata template", href: "/", isNew: true },
-    { id: 5, src: "/images/new-templates/beautiful-light-green-and-arted-dark-green-marriage-biodata-contrast.webp", alt: "Light Green contrast biodata template", href: "/", isNew: true },
-    { id: 6, src: "/images/new-templates/beautiful-sea-green-and-off-white-marriage-biodata-contrast.webp", alt: "Sea Green Contrast biodata template", href: "/", isNew: true },
-    { id: 7, src: "/images/new-templates/beautiful-sober-marriage-biodata.webp", alt: "Sober Blue Gold biodata template", href: "/", isNew: true },
-    { id: 8, src: "/images/new-templates/beautiful-traditional-marriage-biodata.webp", alt: "Beautiful Traditional biodata template", href: "/", isNew: true },
+    { id: 1, src: "/images/new-templates/beautiful-golden-border-marriage-biodata.webp", alt: "Beautiful Golden Border biodata template", href: "/templates/preview?template=TemplateBeautifulGoldenBorder", isNew: true },
+    { id: 2, src: "/images/new-templates/beautiful-green-and-off-white-marriage-biodata-contrast.webp", alt: "Green Off-White Contrast biodata template", href: "/templates/preview?template=TemplateGreenOffWhiteContrast", isNew: true },
+    { id: 3, src: "/images/new-templates/beautiful-green-border-art-marriage-biodata.webp", alt: "Green Border Art biodata template", href: "/templates/preview?template=TemplateGreenBorderArt", isNew: true },
+    { id: 4, src: "/images/new-templates/beautiful-leafs-effect-marriage-biodata.webp", alt: "Leafs Effect biodata template", href: "/templates/preview?template=TemplateLeafsEffect", isNew: true },
+    { id: 5, src: "/images/new-templates/beautiful-light-green-and-arted-dark-green-marriage-biodata-contrast.webp", alt: "Light Green contrast biodata template", href: "/templates/preview?template=TemplateSeaGreenContrast", isNew: true },
+    { id: 6, src: "/images/new-templates/beautiful-sea-green-and-off-white-marriage-biodata-contrast.webp", alt: "Sea Green Contrast biodata template", href: "/templates/preview?template=TemplateSeaGreenContrast", isNew: true },
+    { id: 7, src: "/images/new-templates/beautiful-sober-marriage-biodata.webp", alt: "Sober Blue Gold biodata template", href: "/templates/preview?template=TemplateSoberBlueGold", isNew: true },
+    { id: 8, src: "/images/new-templates/beautiful-traditional-marriage-biodata.webp", alt: "Beautiful Traditional biodata template", href: "/templates/preview?template=TemplateBeautifulTraditional", isNew: true },
 ];
 
 export function TemplateCarousel() {

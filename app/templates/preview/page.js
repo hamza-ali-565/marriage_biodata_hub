@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { TEMPLATE_DEFINITIONS } from "../../../components/templatesConfig";
 import { TemplateDetailClient } from "../../../components/TemplateDetailClient";
 
@@ -21,7 +21,7 @@ const ABOUT_DESIGN_BY_SLUG = {
   "lagna-patrika":
     "Lagna Patrika draws on Maharashtrian wedding stationery traditions with a saffron-and-green dual border framing the entire sheet. Its traditional layout pairs bilingual headings in Marathi and English so both elders and younger relatives can scan every section effortlessly, while a dedicated Kul field gives prominent space to ancestral clan details alongside personal, family, and horoscope information. Designed with maroon as its default theme colour, the visual balance keeps traditional borders crisp while ensuring text stays readable across every section. Lagna Patrika is crafted for Marathi families across all communities in Maharashtra, whether sharing a profile in Pune, Mumbai, Nagpur, or smaller towns. Families usually pick this design when exchanging a lagnacha biodata through family networks, community mandals, or local matchmakers where Marathi terminology and traditional framing immediately signal cultural alignment. You can also fine-tune the typography and accent palette in the preview controls before exporting.",
   "noor-nikah":
-    "Noor Nikah opens with Bismillah rendered in Nastaliq script and frames the candidate's portrait inside a distinctive hexagonal cutout surrounded by Islamic geometric star motifs. Rooted in classic Urdu print craftsmanship and Hyderabadi tile artistry, its traditional layout brings visual richness and symmetry while maintaining clear spacing across personal, family, and background sections. Teal serves as the default accent colour, complementing the geometric linework with a calm, dignified register. This template is created for Muslim families looking for a thoughtful, culturally grounded alternative to a generic rishta biodata—suited to households across Hyderabad, Delhi, Lucknow, and Mumbai alike. A family selects Noor Nikah when they want an introduction that honours Islamic artistic heritage and looks formal enough for both respected elders and close relatives. Using the controls above the preview, you can also adjust the serif or sans-serif font pairing and accent colour to suit your preference.",
+    "Noor Nikah opens with Bismillah rendered in Nastaliq script and frames the candidate's portrait inside a distinctive hexagonal cutout surrounded by Islamic geometric star motifs. Rooted in classic Urdu print craftsmanship and Hyderabadi tile artistry, its traditional layout brings visual richness and symmetry while maintaining clear spacing across personal, family, and background sections. Teal serves as its default accent colour, complementing the geometric linework with a calm, dignified register. This template is created for Muslim families looking for a thoughtful, culturally grounded alternative to a generic rishta biodata—suited to households across Hyderabad, Delhi, Lucknow, and Mumbai alike. A family selects Noor Nikah when they want an introduction that honours Islamic artistic heritage and looks formal enough for both respected elders and close relatives. Using the controls above the preview, you can also adjust the serif or sans-serif font pairing and accent colour to suit your preference.",
   "konkan-kiran":
     "Konkan Kiran pairs a clean cross header with an azulejo blue aesthetic and an oval portrait frame, giving the layout a calm coastal elegance inspired by heritage tilework. Styled in a traditional category with navy as its default theme, it organises personal background, family roots, education, and partner notes with uncluttered margins and gentle visual contrast. As a dedicated Indian Christian biodata template, Konkan Kiran is suited specifically for Goan Catholic, Kerala Christian, Mangalorean, and Anglo-Indian families who rarely see their traditions reflected in standard matrimonial formats. Families choose this design when they want a dignified, community-appropriate presentation without unrelated Hindu or generic motifs—ideal for circulating through parish networks, family friends, or overseas relatives. Before downloading your finished sheet, you can switch between font pairings or pick another accent shade in the customisation panel above to match your household's taste.",
   "guru-nanak":
@@ -38,68 +38,33 @@ const ABOUT_DESIGN_BY_SLUG = {
     "Prabhaat centres the candidate's circular portrait inside a detailed 12-petal lotus mandala ring and allocates structured space to a Jathagam section with Rasi and Natchathiram fields. Crafted in a traditional style with maroon as its default accent colour, the design pairs classical South Indian motif framing with neat, legible columns for personal background, family lineage, education, and career. It is created specifically for South Indian Hindu and Brahmin families—across Tamil, Telugu, Kannada, and Malayalam households—where birth star and moon sign details are checked right away alongside family particulars. Families choose Prabhaat when sending a profile to relatives, family priests, or community elders who expect Jathagam details presented clearly alongside a graceful traditional border. Before downloading, you can adjust the heading font, body font, and accent shade directly in the preview bar above.",
 };
 
-export function generateStaticParams() {
-  return [
-    ...TEMPLATE_DEFINITIONS.map((template) => ({
-      id: template.slug,
-    })),
-    ...TEMPLATE_DEFINITIONS.map((template) => ({
-      id: template.id,
-    }))
-  ];
-}
+export const metadata = {
+  title: "Biodata Template Preview | Marriage Biodata Hub",
+  robots: { index: false, follow: true },
+};
 
-export async function generateMetadata({ params }) {
-  const { id: templateId } = await params;
-  let template = TEMPLATE_DEFINITIONS.find((t) => t.slug === templateId);
-  if (!template) {
-    template = TEMPLATE_DEFINITIONS.find((t) => t.id === templateId);
+export default async function TemplatePreviewPage({ searchParams }) {
+  const resolvedSearchParams = await searchParams;
+  const rawParam = resolvedSearchParams?.template;
+  const templateParam = Array.isArray(rawParam) ? rawParam[0] : rawParam;
+
+  if (!templateParam) {
+    redirect("/templates");
   }
 
-  const safeName = template ? template.name : "Marriage Biodata Template";
-  const safeDescription = template?.description || "Premium marriage biodata template with modern, customisable design.";
-  // Always use the canonical slug URL
-  const canonicalId = template ? template.slug : templateId;
-  const url = `https://www.marriagebiodatahub.com/templates/${canonicalId}`;
-
-  return {
-    title: `${safeName} | Marriage Biodata Hub`,
-    description: safeDescription,
-    robots: { index: false, follow: true },
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: `${safeName} | Marriage Biodata Hub`,
-      description: safeDescription,
-      url: url,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${safeName} | Marriage Biodata Hub`,
-      description: safeDescription,
-    },
-  };
-}
-
-export default async function TemplateDetailPage({ params }) {
-  const { id: templateId } = await params;
-
-  let template = TEMPLATE_DEFINITIONS.find((t) => t.slug === templateId);
+  let template = TEMPLATE_DEFINITIONS.find((t) => t.slug === templateParam);
   if (!template) {
-    template = TEMPLATE_DEFINITIONS.find((t) => t.id === templateId);
-    if (template) {
-      redirect(`/templates/${template.slug}`);
-    }
+    template = TEMPLATE_DEFINITIONS.find((t) => t.id === templateParam);
   }
 
   if (!template) {
-    notFound();
+    redirect("/templates");
   }
+
   const aboutDesign = ABOUT_DESIGN_SLUGS.has(template.slug)
     ? ABOUT_DESIGN_BY_SLUG[template.slug] || null
     : null;
 
-  return <TemplateDetailClient templateId={template.id} aboutDesign={aboutDesign} />;
+  return <TemplateDetailClient key={template.id} templateId={template.id} aboutDesign={aboutDesign} />;
 }
+
