@@ -1,4 +1,3 @@
-import { TEMPLATE_DEFINITIONS } from "../components/templatesConfig";
 import { getAllPosts } from "../lib/blog/posts";
 
 /** Canonical production origin — must match metadataBase in layout.js */
@@ -275,10 +274,6 @@ function buildStaticEntries() {
   }));
 }
 
-function buildTemplateEntries() {
-  return [];
-}
-
 async function buildBlogEntries() {
   const posts = await getAllPosts();
   return posts.map((post) => ({
@@ -295,7 +290,6 @@ async function buildBlogEntries() {
 export default async function sitemap() {
   return dedupeByUrl([
     ...buildStaticEntries(),
-    ...buildTemplateEntries(),
     ...(await buildBlogEntries()),
   ]);
 }
