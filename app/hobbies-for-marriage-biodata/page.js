@@ -5,9 +5,9 @@ import { ChevronDown } from "lucide-react";
 
 import { SmartLink } from "../../components/SmartLink";
 export const metadata = {
-  title: "Hobbies for Marriage Biodata: 30+ Examples for Girl & Boy",
+  title: "Hobbies for Marriage Biodata for Girl & Boy — Examples",
   description:
-    "Hobbies for marriage biodata: 30+ real examples for girl and boy profiles — what to write, what to avoid, and Hindi translations.",
+  "Hobbies for marriage biodata with separate example lists for girls and boys — what to write, what to avoid, and 30 real examples with Hindi translations.",
   alternates: {
     canonical: "https://www.marriagebiodatahub.com/hobbies-for-marriage-biodata",
   },
